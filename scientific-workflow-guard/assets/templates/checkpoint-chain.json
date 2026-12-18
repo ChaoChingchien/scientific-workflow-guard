@@ -1,0 +1,62 @@
+{
+  "version": "1.0",
+  "task_id": "example-task",
+  "run_id": "example-run",
+  "status": "in_progress",
+  "rework_policy": {
+    "continue_until_passed": true,
+    "max_consecutive_no_improvement": 2,
+    "on_no_improvement": "replan_or_escalate",
+    "on_missing_input": "pause_affected_branch"
+  },
+  "nodes": [
+    {
+      "id": "define-contract",
+      "goal": "Define the task contract and evidence requirements",
+      "depends_on": [],
+      "status": "passed",
+      "attempts": 1,
+      "rework_history": [],
+      "checkpoints": [
+        {
+          "id": "contract-structure",
+          "kind": "programmatic",
+          "acceptance": "Required task-contract fields pass deterministic validation",
+          "status": "passed",
+          "attempts": 1,
+          "evidence": "Task-contract validation output"
+        },
+        {
+          "id": "contract-acceptance",
+          "kind": "semantic",
+          "acceptance": "Acceptance criteria are observable and cover the requested deliverable",
+          "status": "passed",
+          "attempts": 1,
+          "evidence": "Acceptance review note"
+        },
+        {
+          "id": "contract-human-risk",
+          "kind": "human",
+          "acceptance": "Risk and approval boundaries are appropriate for the task",
+          "status": "passed",
+          "attempts": 1,
+          "evidence": "Reviewer confirmation or documented low-risk review"
+        }
+      ]
+    }
+  ],
+  "final_checkpoint": {
+    "id": "final-acceptance",
+    "kind": "semantic",
+    "acceptance": "Every node and checkpoint has passed and the deliverable satisfies the task contract",
+    "status": "pending",
+    "attempts": 0,
+    "evidence": ""
+  },
+  "chain_order": [
+    "contract-structure",
+    "contract-acceptance",
+    "contract-human-risk",
+    "final-acceptance"
+  ]
+}

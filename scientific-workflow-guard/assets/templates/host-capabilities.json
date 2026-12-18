@@ -1,0 +1,35 @@
+{
+  "version": "1.0",
+  "host": {
+    "name": "<HOST_NAME>",
+    "surface": "web_chat | desktop_app | cli_agent | api_runtime",
+    "skill_discovery": "native | instruction_file | paste_only",
+    "notes": ""
+  },
+  "capabilities": {
+    "file_read": {"available": "unknown", "evidence": ""},
+    "file_write": {"available": "unknown", "evidence": ""},
+    "command_execution": {"available": "unknown", "evidence": ""},
+    "web_fetch": {"available": "unknown", "evidence": ""},
+    "subagents_or_parallel": {"available": "unknown", "evidence": ""},
+    "scheduled_wake": {"available": "unknown", "evidence": ""},
+    "approval_gate": {"available": "unknown", "evidence": ""},
+    "persistence": {"available": "unknown", "evidence": ""}
+  },
+  "runtime": {
+    "python_available": "unknown",
+    "encoding": "UTF-8",
+    "network": "unknown",
+    "approval_model": "<HOST_APPROVAL_MODEL>"
+  },
+  "channels": [
+    {
+      "id": "<CHANNEL_ID>",
+      "kind": "openai_compatible | command_agent | host_native | mock",
+      "configured": false,
+      "notes": ""
+    }
+  ],
+  "observed_at": "<ISO8601>",
+  "evidence": []
+}

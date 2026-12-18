@@ -1,0 +1,64 @@
+{
+  "version": "1.0",
+  "sources": [
+    {"source_id": "draft", "title": "合成数据分析草稿", "uri_or_path": "materials/draft_report.md", "accessed_at": "2026-11-27T18:15:00+08:00"},
+    {"source_id": "output", "title": "修复后脚本的实际描述统计输出", "uri_or_path": "analysis-output.json", "accessed_at": "2026-11-27T18:16:00+08:00"},
+    {"source_id": "trace", "title": "首次失败与修复复跑记录", "uri_or_path": "execution-trace.json", "accessed_at": "2026-11-27T18:16:00+08:00"}
+  ],
+  "items": [
+    {
+      "evidence_id": "ev-draft-mean",
+      "source_id": "draft",
+      "claim": "草稿声明均值为 15.0。",
+      "evidence_locator": "正文，第 1 段",
+      "evidence_quote": "均值为 15.0。",
+      "uncertainty": "这是待审计声明，不是已验证结果。",
+      "verification_status": "verified"
+    },
+    {
+      "evidence_id": "ev-output-mean",
+      "source_id": "output",
+      "claim": "修复后脚本输出的四位小数均值为 13.6667。",
+      "evidence_locator": "analysis-output.json:mean_rounded",
+      "evidence_quote": "\"mean_rounded\": 13.6667,",
+      "uncertainty": "仅适用于六条合成观测。",
+      "verification_status": "verified"
+    },
+    {
+      "evidence_id": "ev-output-count",
+      "source_id": "output",
+      "claim": "修复后脚本输出的样本量为 6。",
+      "evidence_locator": "analysis-output.json:count",
+      "evidence_quote": "\"count\": 6,",
+      "uncertainty": "仅适用于合成数据。",
+      "verification_status": "verified"
+    },
+    {
+      "evidence_id": "ev-output-minimum",
+      "source_id": "output",
+      "claim": "修复后脚本输出的最小值为 10.0。",
+      "evidence_locator": "analysis-output.json:minimum",
+      "evidence_quote": "\"minimum\": 10.0,",
+      "uncertainty": "仅适用于合成数据。",
+      "verification_status": "verified"
+    },
+    {
+      "evidence_id": "ev-output-maximum",
+      "source_id": "output",
+      "claim": "修复后脚本输出的最大值为 18.0。",
+      "evidence_locator": "analysis-output.json:maximum",
+      "evidence_quote": "\"maximum\": 18.0,",
+      "uncertainty": "仅适用于合成数据。",
+      "verification_status": "verified"
+    },
+    {
+      "evidence_id": "ev-first-failure",
+      "source_id": "trace",
+      "claim": "首次分析因字符串未转换为数值而以 TypeError 失败。",
+      "evidence_locator": "execution-trace.json:events[0].error_type",
+      "evidence_quote": "\"error_type\": \"TypeError\",",
+      "uncertainty": "失败是为局部返工验收预设并实际复现的。",
+      "verification_status": "verified"
+    }
+  ]
+}

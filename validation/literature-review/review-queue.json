@@ -1,0 +1,30 @@
+{
+  "version": "1.0",
+  "items": [
+    {
+      "id": "review-lit-001",
+      "kind": "approval",
+      "action": "external_literature_search",
+      "reason": "可选扩展真实公开文献，不属于本地合成材料验收的核心范围。",
+      "risk_level": "medium",
+      "blocking_scope": "optional-external-search",
+      "status": "deferred",
+      "affected_outputs": ["extended_literature_set"],
+      "consequence_if_rejected": "只交付三份本地合成材料的限定综述。",
+      "requested_payload": {
+        "operation": "external_literature_search",
+        "query": "structured workflow evidence traceability"
+      },
+      "created_at": "2026-11-27T18:13:00+08:00"
+    }
+  ],
+  "summary": {
+    "total": 1,
+    "pending": 0,
+    "deferred": 1,
+    "approved": 0,
+    "rejected": 0,
+    "resolved": 0,
+    "cancelled": 0
+  }
+}

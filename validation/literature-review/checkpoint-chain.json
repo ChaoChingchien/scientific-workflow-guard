@@ -1,0 +1,67 @@
+{
+  "version": "1.0",
+  "task_id": "literature-review",
+  "run_id": "literature-review-local",
+  "status": "completed",
+  "rework_policy": {
+    "continue_until_passed": true,
+    "max_consecutive_no_improvement": 2,
+    "on_no_improvement": "replan_or_escalate",
+    "on_missing_input": "pause_affected_branch"
+  },
+  "nodes": [
+    {
+      "id": "extract-evidence",
+      "goal": "从三份合成材料提取结果与限制",
+      "depends_on": [],
+      "status": "passed",
+      "attempts": 1,
+      "rework_history": [],
+      "checkpoints": [
+        {"id": "lit-source-coverage", "kind": "programmatic", "acceptance": "三份来源均登记且证据 ID 唯一", "status": "passed", "attempts": 1, "evidence": "evidence-ledger.json 含 3 个来源和 6 条证据"},
+        {"id": "lit-quote-integrity", "kind": "programmatic", "acceptance": "每条引句可在对应材料逐字定位", "status": "passed", "attempts": 1, "evidence": "local_quote_checks 六项全部通过"}
+      ]
+    },
+    {
+      "id": "synthesize-review",
+      "goal": "生成保留阴性与限制性结果的综述",
+      "depends_on": ["extract-evidence"],
+      "status": "passed",
+      "attempts": 1,
+      "rework_history": [],
+      "checkpoints": [
+        {"id": "lit-result-coverage", "kind": "semantic", "acceptance": "A、B、C 的结果均进入报告", "status": "passed", "attempts": 1, "evidence": "final_report.md 结果覆盖表"},
+        {"id": "lit-limitations", "kind": "semantic", "acceptance": "保留阴性结果并声明合成材料边界", "status": "passed", "attempts": 1, "evidence": "final_report.md 限制章节及 semantic_fixture_checks"}
+      ]
+    },
+    {
+      "id": "audit-review",
+      "goal": "核对引句、主张覆盖与最终状态",
+      "depends_on": ["synthesize-review"],
+      "status": "passed",
+      "attempts": 1,
+      "rework_history": [],
+      "checkpoints": [
+        {"id": "lit-ledger-validation", "kind": "programmatic", "acceptance": "证据账通过来源映射与结构校验", "status": "passed", "attempts": 1, "evidence": "validate_evidence_ledger.py 通过"},
+        {"id": "lit-final-review", "kind": "semantic", "acceptance": "报告不包含真实世界有效性推断", "status": "passed", "attempts": 1, "evidence": "verification-report.json:lit-negative-result"}
+      ]
+    }
+  ],
+  "final_checkpoint": {
+    "id": "lit-final-acceptance",
+    "kind": "semantic",
+    "acceptance": "主链全部通过且可选外部检索省略已披露",
+    "status": "passed",
+    "attempts": 1,
+    "evidence": "verification-report.json、review-queue.json 与 run-manifest.json"
+  },
+  "chain_order": [
+    "lit-source-coverage",
+    "lit-quote-integrity",
+    "lit-result-coverage",
+    "lit-limitations",
+    "lit-ledger-validation",
+    "lit-final-review",
+    "lit-final-acceptance"
+  ]
+}

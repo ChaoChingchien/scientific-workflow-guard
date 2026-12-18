@@ -1,0 +1,13 @@
+{
+  "version": "1.0",
+  "items": [],
+  "summary": {
+    "total": 0,
+    "pending": 0,
+    "deferred": 0,
+    "approved": 0,
+    "rejected": 0,
+    "resolved": 0,
+    "cancelled": 0
+  }
+}

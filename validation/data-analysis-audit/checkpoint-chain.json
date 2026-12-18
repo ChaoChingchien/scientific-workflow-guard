@@ -1,0 +1,69 @@
+{
+  "version": "1.0",
+  "task_id": "data-analysis-audit",
+  "run_id": "data-analysis-audit-local",
+  "status": "completed",
+  "rework_policy": {
+    "continue_until_passed": true,
+    "max_consecutive_no_improvement": 2,
+    "on_no_improvement": "replan_or_escalate",
+    "on_missing_input": "pause_affected_branch"
+  },
+  "nodes": [
+    {
+      "id": "execute-analysis",
+      "goal": "执行合成数据分析并保留首次失败证据",
+      "depends_on": [],
+      "status": "passed",
+      "attempts": 2,
+      "rework_history": [
+        {"attempt": 2, "checkpoint_id": "data-corrected-execution", "reason": "首次统计计算收到 CSV 字符串并触发 TypeError", "change": "显式转换为 float 后仅重跑分析节点", "outcome": "passed"}
+      ],
+      "checkpoints": [
+        {"id": "data-first-failure-recorded", "kind": "programmatic", "acceptance": "首次失败退出码和错误被真实记录", "status": "passed", "attempts": 1, "evidence": "execution-trace.json:events[0] 退出码 1，TypeError"},
+        {"id": "data-corrected-execution", "kind": "programmatic", "acceptance": "修复后脚本退出码为 0 且生成输出", "status": "passed", "attempts": 2, "evidence": "execution-trace.json:events[1] 与 analysis-output.json"}
+      ]
+    },
+    {
+      "id": "map-report-values",
+      "goal": "将草稿声明映射到真实分析输出",
+      "depends_on": ["execute-analysis"],
+      "status": "passed",
+      "attempts": 1,
+      "rework_history": [],
+      "checkpoints": [
+        {"id": "data-source-mapping", "kind": "programmatic", "acceptance": "数值证据均映射到草稿或实际输出", "status": "passed", "attempts": 1, "evidence": "validate_evidence_ledger.py 与 local_quote_checks 通过"},
+        {"id": "data-numeric-comparison", "kind": "semantic", "acceptance": "样本量、均值和极值分别标记一致或不一致", "status": "passed", "attempts": 1, "evidence": "final_report.md 数值核对表"}
+      ]
+    },
+    {
+      "id": "audit-final-report",
+      "goal": "形成数值审计与方法边界说明",
+      "depends_on": ["map-report-values"],
+      "status": "passed",
+      "attempts": 1,
+      "rework_history": [],
+      "checkpoints": [
+        {"id": "data-method-boundary", "kind": "semantic", "acceptance": "代码成功不被写成统计方法认证", "status": "passed", "attempts": 1, "evidence": "final_report.md 方法边界章节"},
+        {"id": "data-evidence-completeness", "kind": "programmatic", "acceptance": "返工历史、实际输出和审计报告均存在", "status": "passed", "attempts": 1, "evidence": "execution-trace.json、analysis-output.json、final_report.md"}
+      ]
+    }
+  ],
+  "final_checkpoint": {
+    "id": "data-final-acceptance",
+    "kind": "semantic",
+    "acceptance": "主链全部通过且草稿均值错误被明确披露",
+    "status": "passed",
+    "attempts": 1,
+    "evidence": "verification-report.json 与 run-manifest.json"
+  },
+  "chain_order": [
+    "data-first-failure-recorded",
+    "data-corrected-execution",
+    "data-source-mapping",
+    "data-numeric-comparison",
+    "data-method-boundary",
+    "data-evidence-completeness",
+    "data-final-acceptance"
+  ]
+}

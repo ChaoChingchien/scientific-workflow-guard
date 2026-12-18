@@ -1,0 +1,30 @@
+{
+  "version": "1.0",
+  "task_id": "literature-review",
+  "status": "completed_with_omissions",
+  "started_at": "2026-11-27T18:13:00+08:00",
+  "completed_at": "2026-11-27T18:13:00+08:00",
+  "artifacts": [
+    {"path": "final_report.md", "required": true},
+    {"path": "evidence-ledger.json", "required": true},
+    {"path": "verification-report.json", "required": true},
+    {"path": "task-graph.json", "required": true},
+    {"path": "checkpoint-chain.json", "required": true},
+    {"path": "review-queue.json", "required": true},
+    {"path": "run-manifest.json", "required": true}
+  ],
+  "tools": [
+    {"name": "validate_task_contract.py", "type": "local_script"},
+    {"name": "validate_evidence_ledger.py", "type": "local_script"},
+    {"name": "build_review_queue.py", "type": "local_script"},
+    {"name": "check_run_manifest.py", "type": "local_script"}
+  ],
+  "models": [],
+  "omissions": [
+    {
+      "artifact": "extended_literature_set",
+      "reason": "可选外部检索未获批准，按非阻塞审批规则跳过。"
+    }
+  ],
+  "failures": []
+}

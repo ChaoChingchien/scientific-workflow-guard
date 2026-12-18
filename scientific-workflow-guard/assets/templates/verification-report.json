@@ -1,0 +1,16 @@
+{
+  "version": "1.0",
+  "task_id": "example-task",
+  "overall_status": "passed",
+  "checks": [
+    {
+      "check_id": "check-001",
+      "target": "task-contract.json",
+      "kind": "programmatic",
+      "status": "passed",
+      "details": "Replace with the observed result",
+      "evidence": "Replace with the relevant output or log locator"
+    }
+  ],
+  "open_issues": []
+}

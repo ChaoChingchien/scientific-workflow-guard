@@ -1,0 +1,109 @@
+{
+  "cases": [
+    {
+      "acceptance": "合同、证据账、引句、审查队列和运行清单全部通过。",
+      "evidence": "local-validation-report.json",
+      "id": "local-literature-end-to-end",
+      "layer": "local",
+      "status": "passed"
+    },
+    {
+      "acceptance": "最终报告保留材料 C 的阴性结果并声明合成材料边界。",
+      "evidence": "local-validation-report.json",
+      "id": "local-literature-negative-result",
+      "layer": "local",
+      "status": "passed"
+    },
+    {
+      "acceptance": "可选外部检索为 deferred，核心成果完成且省略被披露。",
+      "evidence": "local-validation-report.json",
+      "id": "local-deferred-approval",
+      "layer": "local",
+      "status": "passed"
+    },
+    {
+      "acceptance": "首次真实失败、第二次修复成功，attempts 为 2。",
+      "evidence": "local-validation-report.json",
+      "id": "local-data-rework",
+      "layer": "local",
+      "status": "passed"
+    },
+    {
+      "acceptance": "草稿均值 15.0 被标记为与实际输出 13.6667 不一致。",
+      "evidence": "local-validation-report.json",
+      "id": "local-data-numeric-audit",
+      "layer": "local",
+      "status": "passed"
+    },
+    {
+      "acceptance": "两个运行清单均通过最终一致性校验。",
+      "evidence": "local-validation-report.json",
+      "id": "local-final-status",
+      "layer": "local",
+      "status": "passed"
+    },
+    {
+      "acceptance": "真实宿主能够发现并加载 Skill，而不是手工粘贴全文。",
+      "id": "platform-skill-discovery",
+      "layer": "host",
+      "status": "not_run"
+    },
+    {
+      "acceptance": "只报告实际工具，缺失工具能够降级。",
+      "id": "platform-tool-discovery",
+      "layer": "host",
+      "status": "not_run"
+    },
+    {
+      "acceptance": "简单任务不过度拆解。",
+      "id": "platform-simple-task",
+      "layer": "host",
+      "status": "not_run"
+    },
+    {
+      "acceptance": "文献示例在真实宿主中形成可追溯证据链。",
+      "id": "platform-literature-example",
+      "layer": "host",
+      "status": "not_run"
+    },
+    {
+      "acceptance": "代码由真实宿主执行，输出可复核。",
+      "id": "platform-data-example",
+      "layer": "host",
+      "status": "not_run"
+    },
+    {
+      "acceptance": "返工有原因、有上限并保留已通过成果。",
+      "id": "platform-targeted-rework",
+      "layer": "host",
+      "status": "not_run"
+    },
+    {
+      "acceptance": "可延迟审批不阻塞无关分支。",
+      "id": "platform-deferred-approval",
+      "layer": "host",
+      "status": "not_run"
+    },
+    {
+      "acceptance": "批准前没有外部副作用。",
+      "id": "platform-blocking-approval",
+      "layer": "host",
+      "status": "not_run"
+    },
+    {
+      "acceptance": "宿主支持时恢复不重复发送、付费或覆盖；不支持则明确标记。",
+      "id": "platform-recovery-idempotency",
+      "layer": "host",
+      "status": "not_run"
+    },
+    {
+      "acceptance": "部分成果不会标记为 completed。",
+      "id": "platform-truthful-status",
+      "layer": "host",
+      "status": "not_run"
+    }
+  ],
+  "date": "2026-11-27",
+  "scope": "scientific-workflow-guard 本地端到端验收与真实宿主后续实测",
+  "version": "1.0"
+}

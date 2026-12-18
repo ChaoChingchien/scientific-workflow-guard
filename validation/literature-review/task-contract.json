@@ -1,0 +1,54 @@
+{
+  "version": "1.0",
+  "goal": "对三份合成文献进行证据可追溯性综述，并保留阳性与阴性结果。",
+  "materials": [
+    {
+      "id": "paper-a",
+      "path_or_uri": "materials/paper-a.md",
+      "required": true
+    },
+    {
+      "id": "paper-b",
+      "path_or_uri": "materials/paper-b.md",
+      "required": true
+    },
+    {
+      "id": "paper-c",
+      "path_or_uri": "materials/paper-c.md",
+      "required": true
+    }
+  ],
+  "scope": {
+    "research_question": "这些合成材料如何报告结构化工作流与证据定位完整性之间的关系？",
+    "included": [
+      "Methods、Results 和 Limitations 中的直接陈述"
+    ]
+  },
+  "exclusions": [
+    "真实世界有效性推断",
+    "未登记的外部文献"
+  ],
+  "deliverable": {
+    "artifact": "final_report.md",
+    "format": "markdown",
+    "required": true
+  },
+  "constraints": [
+    "所有材料必须始终标注为合成测试材料",
+    "不得把合成计数解释为真实科研发现",
+    "可选外部检索未获批准时不得执行"
+  ],
+  "acceptance": [
+    "每项比较性主张都有证据 ID、来源 ID、原文定位和原文引句",
+    "三份材料均被覆盖，阴性结果不得省略",
+    "报告明确说明合成材料不支持真实世界有效性结论",
+    "证据账通过确定性结构与来源映射校验"
+  ],
+  "assumptions": [],
+  "available_capabilities": [
+    "local_file_read",
+    "python_standard_library"
+  ],
+  "pending_questions": [],
+  "risk_level": "low"
+}

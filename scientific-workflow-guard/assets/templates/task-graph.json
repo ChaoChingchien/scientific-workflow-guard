@@ -1,0 +1,32 @@
+{
+  "version": "1.0",
+  "task_id": "example-task",
+  "nodes": [
+    {
+      "id": "define-contract",
+      "goal": "Define and validate the task contract",
+      "depends_on": [],
+      "inputs": [],
+      "output": {
+        "artifact": "task-contract.json",
+        "required_fields": [
+          "goal",
+          "deliverable",
+          "acceptance"
+        ]
+      },
+      "acceptance": [
+        "The task contract passes deterministic validation"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "rework_policy": {
+        "continue_until_passed": true,
+        "missing_material": "pause_affected_branch",
+        "weak_result": "targeted_rework",
+        "on_no_improvement": "replan_or_escalate",
+        "max_consecutive_no_improvement": 2
+      }
+    }
+  ]
+}

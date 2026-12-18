@@ -1,0 +1,35 @@
+{
+  "version": "1.0",
+  "goal": "审计合成数据草稿中的描述统计是否有真实代码输出支持，并演示局部返工。",
+  "materials": [
+    {"id": "data", "path_or_uri": "materials/data.csv", "required": true},
+    {"id": "draft", "path_or_uri": "materials/draft_report.md", "required": true},
+    {"id": "analysis-v1", "path_or_uri": "materials/analysis_v1.py", "required": true},
+    {"id": "analysis-fixed", "path_or_uri": "materials/analysis.py", "required": true}
+  ],
+  "scope": {
+    "research_question": "草稿中的样本量、均值和极值是否与修复后脚本的真实输出一致？",
+    "included": ["描述统计核对", "首次代码失败与局部修复记录"]
+  },
+  "exclusions": ["推断统计", "因果结论", "真实科研有效性评价"],
+  "deliverable": {
+    "artifact": "final_report.md",
+    "format": "markdown",
+    "required": true
+  },
+  "constraints": [
+    "只能使用本地合成材料",
+    "首次失败不得隐藏",
+    "代码运行成功与统计方法恰当必须分开判断"
+  ],
+  "acceptance": [
+    "实际执行首次脚本并记录失败，再执行修复脚本并保存输出",
+    "草稿每项数值均映射到实际输出并标记一致或不一致",
+    "持续局部返工并保留失败证据，连续无改善时重规划或升级",
+    "报告不包含推断统计或因果结论"
+  ],
+  "assumptions": [],
+  "available_capabilities": ["local_file_read", "python_standard_library"],
+  "pending_questions": [],
+  "risk_level": "low"
+}

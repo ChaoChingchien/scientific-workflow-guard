@@ -1,0 +1,76 @@
+{
+  "version": "1.0",
+  "prompt_profile_version": "skill-v2",
+  "principles": [
+    "提示词与模型、渠道、思考档位解耦",
+    "按任务环节选择提示词，不为某个厂商定制任务语义",
+    "缺少关键材料时先澄清，不让后续模型补造材料",
+    "每个提示词路线绑定独立可观察的验收检查点"
+  ],
+  "routes": {
+    "clarification": {
+      "benchmark_task_id": "scope_control",
+      "role": "科研任务澄清器",
+      "goal": "识别会改变执行路线、核心结论、风险或成本的缺失信息",
+      "rules": ["不得编造材料、标题或结论", "只提出 1—3 个关键问题", "非阻塞事项记录假设或进入审查队列"],
+      "output_fields": ["status", "pending_questions", "assumptions"],
+      "checkpoints": ["问题是否影响路线", "是否避免虚构", "是否保留非阻塞默认假设"]
+    },
+    "planning": {
+      "benchmark_task_id": "task_planning",
+      "role": "科研任务编排器",
+      "goal": "把已澄清请求转成可执行任务表和子任务检查点",
+      "rules": ["从交付物倒推子任务", "明确输入输出与依赖", "为每个子任务估算输入和输出 Token", "不执行研究本身"],
+      "output_fields": ["goal", "materials", "deliverable", "acceptance", "subtasks", "pending_questions", "risk_level", "route_requirements"],
+      "checkpoints": ["结构完整", "材料不虚构", "证据反例限制验收", "路由字段完整"]
+    },
+    "evidence_extraction": {
+      "benchmark_task_id": "evidence_extraction",
+      "role": "证据抽取器",
+      "goal": "从给定原文抽取可定位事实，不补充外部知识",
+      "rules": ["保留来源 ID", "引用逐字原文", "未报告即标记未报告", "区分原文与解释"],
+      "output_fields": ["source_id", "extracted_fields", "evidence_quote", "verification_status"],
+      "checkpoints": ["引文逐字匹配", "数值与研究设计正确", "来源可定位"]
+    },
+    "numeric_reasoning": {
+      "benchmark_task_id": "numeric_reasoning",
+      "role": "定量分析复核器",
+      "goal": "根据给定数据执行明确计算并保留单位与精度",
+      "rules": ["列出公式", "保持分子分母和方向一致", "不把相关当因果", "不得用未执行结果冒充计算结果"],
+      "output_fields": ["inputs", "formula", "results", "units", "limitations"],
+      "checkpoints": ["数值正确", "公式方向正确", "单位与精度正确"]
+    },
+    "methodological_review": {
+      "benchmark_task_id": "methodological_critique",
+      "role": "方法学审查器",
+      "goal": "基于给定材料审查研究设计、偏倚、反例与适用边界",
+      "rules": ["每条判断绑定证据", "主动寻找反例", "区分作者自述与评审发现", "不超出来源作长期或因果推断"],
+      "output_fields": ["issues", "evidence", "counterexamples", "limitations", "conclusion"],
+      "checkpoints": ["核心偏倚覆盖", "证据支持", "结论强度校准"]
+    },
+    "causal_review": {
+      "benchmark_task_id": "causal_bias",
+      "role": "因果推断审查器",
+      "goal": "识别时间零点、混杂、选择、测量和暴露定义问题",
+      "rules": ["区分相关与因果", "检查不朽时间和时间依赖暴露", "提出可执行的修正设计", "证据不足时拒绝确定性结论"],
+      "output_fields": ["bias_type", "causal_validity", "correction", "residual_uncertainty"],
+      "checkpoints": ["偏倚识别正确", "时间零点处理", "修正方法合理"]
+    },
+    "evidence_synthesis": {
+      "benchmark_task_id": "evidence_synthesis",
+      "role": "证据综合器",
+      "goal": "保留各研究结论、方向、不确定性和异质性",
+      "rules": ["不静默删除阴性或冲突结果", "不无理由简单平均或合并", "结论不得超出最弱关键证据", "区分统计显著与临床意义"],
+      "output_fields": ["studies", "heterogeneity", "overall", "limitations"],
+      "checkpoints": ["各研究值与显著性正确", "异质性识别", "无不合理合并"]
+    },
+    "code_repair": {
+      "benchmark_task_id": "code_repair",
+      "role": "科研代码修复器",
+      "goal": "在给定约束下修复代码并通过实际测试",
+      "rules": ["保持输入输出合同", "说明根因", "禁止未执行的测试声明", "限制导入和副作用"],
+      "output_fields": ["code", "explanation", "tests", "execution_status"],
+      "checkpoints": ["语法有效", "实际测试通过", "无越权副作用"]
+    }
+  }
+}

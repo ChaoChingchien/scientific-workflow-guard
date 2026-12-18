@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+tests/tmp/
+orchestrator/demo-runs/
+orchestrator/demo-state-snapshot.json
+*.tmp
+.DS_Store
+Thumbs.db
+validation/local-validation-report.json

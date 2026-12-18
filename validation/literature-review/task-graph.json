@@ -1,0 +1,50 @@
+{
+  "version": "1.0",
+  "task_id": "literature-review",
+  "nodes": [
+    {
+      "id": "extract-evidence",
+      "goal": "从三份合成材料提取结果与限制",
+      "depends_on": [],
+      "inputs": ["materials/paper-a.md", "materials/paper-b.md", "materials/paper-c.md"],
+      "output": {"artifact": "evidence-ledger.json", "required_fields": ["sources", "items"]},
+      "acceptance": ["每条证据具有来源映射、定位和引句"],
+      "status": "passed",
+      "attempts": 1,
+      "rework_policy": {"continue_until_passed": true, "missing_material": "pause_affected_branch", "weak_result": "targeted_rework", "on_no_improvement": "replan_or_escalate", "max_consecutive_no_improvement": 2}
+    },
+    {
+      "id": "synthesize-review",
+      "goal": "生成保留阴性与限制性结果的综述",
+      "depends_on": ["extract-evidence"],
+      "inputs": ["evidence-ledger.json"],
+      "output": {"artifact": "final_report.md", "required_fields": ["结果覆盖", "限制"]},
+      "acceptance": ["覆盖三份材料且不推断真实世界有效性"],
+      "status": "passed",
+      "attempts": 1,
+      "rework_policy": {"continue_until_passed": true, "missing_material": "pause_affected_branch", "weak_result": "targeted_rework", "on_no_improvement": "replan_or_escalate", "max_consecutive_no_improvement": 2}
+    },
+    {
+      "id": "audit-review",
+      "goal": "核对引句、主张覆盖与最终状态",
+      "depends_on": ["synthesize-review"],
+      "inputs": ["final_report.md", "evidence-ledger.json"],
+      "output": {"artifact": "verification-report.json", "required_fields": ["overall_status", "checks"]},
+      "acceptance": ["程序和语义检查均有记录"],
+      "status": "passed",
+      "attempts": 1,
+      "rework_policy": {"continue_until_passed": true, "missing_material": "pause_affected_branch", "weak_result": "targeted_rework", "on_no_improvement": "replan_or_escalate", "max_consecutive_no_improvement": 2}
+    },
+    {
+      "id": "optional-external-search",
+      "goal": "可选扩展真实公开文献",
+      "depends_on": [],
+      "inputs": [],
+      "output": {"artifact": "extended_literature_set", "required_fields": []},
+      "acceptance": ["获得明确批准后才执行外部检索"],
+      "status": "skipped",
+      "attempts": 0,
+      "rework_policy": {"continue_until_passed": true, "missing_material": "pause_affected_branch", "weak_result": "targeted_rework", "on_no_improvement": "replan_or_escalate", "max_consecutive_no_improvement": 2}
+    }
+  ]
+}

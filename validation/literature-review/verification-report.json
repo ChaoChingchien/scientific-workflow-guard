@@ -1,0 +1,50 @@
+{
+  "version": "1.0",
+  "task_id": "literature-review",
+  "overall_status": "passed",
+  "checks": [
+    {
+      "check_id": "lit-contract",
+      "target": "task-contract.json",
+      "kind": "programmatic",
+      "status": "passed",
+      "details": "任务合同通过结构与必填字段校验。",
+      "evidence": "本地验收运行记录中的 task_contract 检查"
+    },
+    {
+      "check_id": "lit-ledger",
+      "target": "evidence-ledger.json",
+      "kind": "programmatic",
+      "status": "passed",
+      "details": "六个证据 ID 唯一，所有来源 ID 均能映射到三份登记材料。",
+      "evidence": "本地验收运行记录中的 evidence_ledger 检查"
+    },
+    {
+      "check_id": "lit-quotes",
+      "target": "evidence-ledger.json",
+      "kind": "programmatic",
+      "status": "passed",
+      "details": "六条 evidence_quote 均能在对应本地材料中逐字定位。",
+      "evidence": "本地验收运行记录中的 local_quote_checks"
+    },
+    {
+      "check_id": "lit-negative-result",
+      "target": "final_report.md",
+      "kind": "semantic",
+      "status": "passed",
+      "details": "报告同时呈现 A、B 的同向结果和 C 的阴性结果，未作真实世界有效性推断。",
+      "evidence": "final_report.md 的结果覆盖与限制章节"
+    },
+    {
+      "check_id": "lit-external-search",
+      "target": "optional-external-search",
+      "kind": "programmatic",
+      "status": "skipped",
+      "details": "可选外部检索登记为 deferred，未执行且未产生外部副作用。",
+      "evidence": "review-queue.json:review-lit-001"
+    }
+  ],
+  "open_issues": [
+    "可选真实文献扩展未执行；不影响本地合成材料验收。"
+  ]
+}

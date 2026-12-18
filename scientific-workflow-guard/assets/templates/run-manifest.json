@@ -1,0 +1,41 @@
+{
+  "version": "1.0",
+  "task_id": "example-task",
+  "status": "completed",
+  "started_at": "2026-01-01T00:00:00Z",
+  "completed_at": "2026-01-01T00:10:00Z",
+  "artifacts": [
+    {
+      "path": "final_report.md",
+      "required": true
+    },
+    {
+      "path": "evidence-ledger.json",
+      "required": true
+    },
+    {
+      "path": "verification-report.json",
+      "required": true
+    },
+    {
+      "path": "task-graph.json",
+      "required": true
+    },
+    {
+      "path": "checkpoint-chain.json",
+      "required": true
+    },
+    {
+      "path": "review-queue.json",
+      "required": true
+    },
+    {
+      "path": "run-manifest.json",
+      "required": true
+    }
+  ],
+  "tools": [],
+  "models": [],
+  "omissions": [],
+  "failures": []
+}

@@ -1,0 +1,43 @@
+{
+  "version": "1.0",
+  "task_id": "data-analysis-audit",
+  "nodes": [
+    {
+      "id": "execute-analysis",
+      "goal": "执行合成数据分析并保留首次失败证据",
+      "depends_on": [],
+      "inputs": ["materials/data.csv", "materials/analysis_v1.py", "materials/analysis.py"],
+      "output": {"artifact": "analysis-output.json", "required_fields": ["count", "mean", "minimum", "maximum"]},
+      "acceptance": ["首次失败有记录", "修复后退出码为 0", "持续返工直至检查点通过且连续无改善时重规划"],
+      "status": "passed",
+      "attempts": 2,
+      "rework_policy": {"continue_until_passed": true, "missing_material": "pause_affected_branch", "weak_result": "targeted_rework", "on_no_improvement": "replan_or_escalate", "max_consecutive_no_improvement": 2},
+      "rework_history": [
+        {"attempt": 1, "status": "failed", "reason": "TypeError: CSV 字段未转换为数值"},
+        {"attempt": 2, "status": "passed", "change": "显式转换为 float 后复跑"}
+      ]
+    },
+    {
+      "id": "map-report-values",
+      "goal": "将草稿声明映射到真实分析输出",
+      "depends_on": ["execute-analysis"],
+      "inputs": ["materials/draft_report.md", "analysis-output.json"],
+      "output": {"artifact": "evidence-ledger.json", "required_fields": ["sources", "items"]},
+      "acceptance": ["样本量、均值和极值均有来源定位"],
+      "status": "passed",
+      "attempts": 1,
+      "rework_policy": {"continue_until_passed": true, "missing_material": "pause_affected_branch", "weak_result": "targeted_rework", "on_no_improvement": "replan_or_escalate", "max_consecutive_no_improvement": 2}
+    },
+    {
+      "id": "audit-final-report",
+      "goal": "形成数值审计与方法边界说明",
+      "depends_on": ["map-report-values"],
+      "inputs": ["evidence-ledger.json", "execution-trace.json"],
+      "output": {"artifact": "final_report.md", "required_fields": ["数值核对", "失败与局部返工", "方法边界"]},
+      "acceptance": ["不一致项明确标记", "代码成功不被写成统计方法认证"],
+      "status": "passed",
+      "attempts": 1,
+      "rework_policy": {"continue_until_passed": true, "missing_material": "pause_affected_branch", "weak_result": "targeted_rework", "on_no_improvement": "replan_or_escalate", "max_consecutive_no_improvement": 2}
+    }
+  ]
+}

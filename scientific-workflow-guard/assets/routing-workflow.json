@@ -1,0 +1,33 @@
+{
+  "version": "1.0",
+  "purpose": "为任意模型渠道复用能力评测、提示词选择、模型路由和检查点返工流程",
+  "host_capabilities_template": "assets/templates/host-capabilities.json",
+  "evaluation_cell": ["provider_id", "model_id", "reasoning_mode", "prompt_profile_version", "task_id", "repeat"],
+  "workflow": [
+    {"step": "configure", "action": "由用户指定模型、端点、凭据环境变量、价格、思考配置和评测预算；禁止配置文件保存明文 Key"},
+    {"step": "public_research", "action": "先检索官方模型卡、API 文档、价格和公开评测，记录来源并向用户反馈后再调用"},
+    {"step": "cost_gate", "action": "预估完整评测成本；超预算时由用户选择批准、缩减为八类任务初筛或手工声明能力"},
+    {"step": "personal_fit_optional", "action": "仅在用户明确提供、授权并脱敏既往问题时，增加真实历史任务与需求契合度评测"},
+    {"step": "intake", "action": "规范化目标、材料、风险、预算、模态、输出合同和任务环节"},
+    {"step": "benchmark", "action": "在相同任务、提示词版本和预算下比较模型与思考档位", "minimum_metrics": ["任务正确性", "能力部分得分", "格式有效率", "实际 Token", "P50/P95 耗时", "含失败成本"]},
+    {"step": "prompt_route", "action": "根据环节和风险从 assets/prompt-routes.json 选择提示词", "vendor_neutral": true},
+    {"step": "model_route", "action": "先按协议、模态、风险和上下文硬过滤，再按实测能力与成本选择候选"},
+    {"step": "execute", "action": "保存原始请求、响应、usage、提示词版本和运行配置"},
+    {"step": "validate", "action": "分别执行程序检查、任务特定正确性检查、语义复核和必要人工审批"},
+    {"step": "rework", "action": "仅返工责任节点；语义硬失败不得原样无限重试"},
+    {"step": "feedback", "action": "将新结果追加到评测证据，不覆盖旧版本；达到样本门槛后再提升默认路线"}
+  ],
+  "comparison_rules": {
+    "model_comparison": "固定 prompt_profile_version、任务、思考预算和运行 Harness",
+    "reasoning_comparison": "固定模型、提示词、任务和输出 Token 上限",
+    "prompt_comparison": "固定模型、思考档位和任务，只改变 prompt_profile_version",
+    "cross_provider_comparison": "保留各提供商协议差异，不强行复制不支持的推理参数",
+    "missing_evidence": "标记 experimental，不按零分或零成本处理"
+  },
+  "promotion_rules": {
+    "new_provider": "先通过健康检查和同套能力任务，再加入低风险候选",
+    "new_prompt": "与前一提示词版本同题对照，正确性不得下降，且成本或稳定性有可解释改善",
+    "high_risk": "不得以自动评测替代人工专业复核",
+    "completion": "只有主链全部检查点通过才报告完成"
+  }
+}

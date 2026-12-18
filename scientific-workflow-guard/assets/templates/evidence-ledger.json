@@ -1,0 +1,22 @@
+{
+  "version": "1.0",
+  "sources": [
+    {
+      "source_id": "source-001",
+      "title": "Replace with the source title",
+      "uri_or_path": "path/to/source",
+      "accessed_at": "2026-01-01T00:00:00Z"
+    }
+  ],
+  "items": [
+    {
+      "evidence_id": "ev-001",
+      "source_id": "source-001",
+      "claim": "Replace with the claim supported by this evidence",
+      "evidence_locator": "Page 4, Results, paragraph 2",
+      "evidence_quote": "Replace with a short verbatim excerpt when available",
+      "uncertainty": "State limitations or write none identified",
+      "verification_status": "verified"
+    }
+  ]
+}

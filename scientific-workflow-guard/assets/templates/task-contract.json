@@ -1,0 +1,29 @@
+{
+  "version": "1.0",
+  "goal": "Replace with the research goal",
+  "materials": [
+    {
+      "id": "material-001",
+      "path_or_uri": "path/to/source",
+      "required": true
+    }
+  ],
+  "scope": {
+    "research_question": "Replace with the research question",
+    "included": []
+  },
+  "exclusions": [],
+  "deliverable": {
+    "artifact": "final_report.md",
+    "format": "markdown",
+    "required": true
+  },
+  "constraints": [],
+  "acceptance": [
+    "Every key claim has a traceable evidence identifier and source locator"
+  ],
+  "assumptions": [],
+  "available_capabilities": [],
+  "pending_questions": [],
+  "risk_level": "low"
+}

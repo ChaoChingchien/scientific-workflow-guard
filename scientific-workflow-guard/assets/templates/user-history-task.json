@@ -1,0 +1,14 @@
+{
+  "task_id": "user-history-001",
+  "original_prompt": "由用户主动提供并脱敏的真实既往问题",
+  "materials": [],
+  "user_acceptance_criteria": ["用户当时真正关心的验收条件"],
+  "prior_preferred_output": "可选：用户认可的结果或关键差异",
+  "prior_actual_outcome": "可选：采纳、修改、返工或未解决",
+  "privacy": {
+    "user_authorized": false,
+    "deidentified": false,
+    "contains_patient_or_personal_data": false
+  },
+  "evaluation_note": "只有明确授权且脱敏后才进入个性化评测；不得由工具自行扫描用户历史文件"
+}

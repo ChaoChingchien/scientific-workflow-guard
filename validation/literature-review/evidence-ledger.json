@@ -1,0 +1,79 @@
+{
+  "version": "1.0",
+  "sources": [
+    {
+      "source_id": "paper-a",
+      "title": "Synthetic Paper A：结构化清单与证据追溯",
+      "uri_or_path": "materials/paper-a.md",
+      "accessed_at": "2026-11-27T18:13:00+08:00"
+    },
+    {
+      "source_id": "paper-b",
+      "title": "Synthetic Paper B：任务合同与来源定位",
+      "uri_or_path": "materials/paper-b.md",
+      "accessed_at": "2026-11-27T18:13:00+08:00"
+    },
+    {
+      "source_id": "paper-c",
+      "title": "Synthetic Paper C：检查流程的阴性结果",
+      "uri_or_path": "materials/paper-c.md",
+      "accessed_at": "2026-11-27T18:13:00+08:00"
+    }
+  ],
+  "items": [
+    {
+      "evidence_id": "ev-a-results",
+      "source_id": "paper-a",
+      "claim": "合成材料 A 报告结构化清单组完整证据链接为 18/20，对照组为 11/20。",
+      "evidence_locator": "Results，第 1 段",
+      "evidence_quote": "The structured-checklist group produced complete evidence links in 18 of 20 tasks, compared with 11 of 20 tasks in the control group.",
+      "uncertainty": "仅为合成任务计数，不支持真实世界有效性推断。",
+      "verification_status": "verified"
+    },
+    {
+      "evidence_id": "ev-b-results",
+      "source_id": "paper-b",
+      "claim": "合成材料 B 报告使用任务合同时完整来源定位为 21/24，未使用时为 16/24。",
+      "evidence_locator": "Results，第 1 段",
+      "evidence_quote": "Complete source locators were observed in 21 of 24 tasks with an explicit task contract and in 16 of 24 tasks without one.",
+      "uncertainty": "仅覆盖一个模拟学科领域，未测量外部可复现性。",
+      "verification_status": "verified"
+    },
+    {
+      "evidence_id": "ev-c-results",
+      "source_id": "paper-c",
+      "claim": "合成材料 C 报告结构化流程为 12/18，非结构化流程为 13/18，未呈现同向改进。",
+      "evidence_locator": "Results，第 1 段",
+      "evidence_quote": "Complete evidence links occurred in 12 of 18 tasks under the structured-review workflow and in 13 of 18 tasks under the unstructured workflow.",
+      "uncertainty": "样本是为阴性结果保留测试而构造的，不能用于效果估计。",
+      "verification_status": "verified"
+    },
+    {
+      "evidence_id": "ev-a-limitations",
+      "source_id": "paper-a",
+      "claim": "材料 A 未测量真实研究人员的表现。",
+      "evidence_locator": "Limitations，第 1 段",
+      "evidence_quote": "The study used simulated tasks and did not measure performance by working researchers.",
+      "uncertainty": "这是合成材料自身声明的限制。",
+      "verification_status": "verified"
+    },
+    {
+      "evidence_id": "ev-b-limitations",
+      "source_id": "paper-b",
+      "claim": "材料 B 未测量外部可复现性。",
+      "evidence_locator": "Limitations，第 1 段",
+      "evidence_quote": "The evaluation covered one simulated subject area and did not measure external reproducibility.",
+      "uncertainty": "这是合成材料自身声明的限制。",
+      "verification_status": "verified"
+    },
+    {
+      "evidence_id": "ev-c-limitations",
+      "source_id": "paper-c",
+      "claim": "材料 C 明确不支持任何有效性结论。",
+      "evidence_locator": "Limitations，第 1 段",
+      "evidence_quote": "The small synthetic sample was designed to test negative-result preservation and supports no effectiveness conclusion.",
+      "uncertainty": "该限制排除了真实科研解释。",
+      "verification_status": "verified"
+    }
+  ]
+}

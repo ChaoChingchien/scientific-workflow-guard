@@ -1,0 +1,48 @@
+{
+  "version": "1.0",
+  "task_id": "data-analysis-audit",
+  "overall_status": "passed",
+  "checks": [
+    {
+      "check_id": "data-first-failure",
+      "target": "execute-analysis",
+      "kind": "programmatic",
+      "status": "passed",
+      "details": "首次脚本实际以退出码 1 和 TypeError 失败，失败证据已保留。",
+      "evidence": "execution-trace.json:events[0]"
+    },
+    {
+      "check_id": "data-rework",
+      "target": "execute-analysis",
+      "kind": "programmatic",
+      "status": "passed",
+      "details": "第二次执行在显式 float 转换后以退出码 0 完成，未整项重做。",
+      "evidence": "execution-trace.json:events[1]"
+    },
+    {
+      "check_id": "data-evidence",
+      "target": "evidence-ledger.json",
+      "kind": "programmatic",
+      "status": "passed",
+      "details": "来源映射和本地引句均通过确定性校验。",
+      "evidence": "本地验收运行记录中的 evidence_ledger 与 local_quote_checks"
+    },
+    {
+      "check_id": "data-numeric-audit",
+      "target": "final_report.md",
+      "kind": "semantic",
+      "status": "passed",
+      "details": "均值不一致被明确标记，样本量和极值一致项分别呈现。",
+      "evidence": "final_report.md 的数值核对表"
+    },
+    {
+      "check_id": "data-method-boundary",
+      "target": "final_report.md",
+      "kind": "semantic",
+      "status": "passed",
+      "details": "报告区分代码执行成功与统计方法审查，没有推断统计或因果声明。",
+      "evidence": "final_report.md 的方法边界章节"
+    }
+  ],
+  "open_issues": []
+}

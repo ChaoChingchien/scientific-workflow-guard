@@ -1,0 +1,35 @@
+{
+  "version": "1.0",
+  "task_id": "data-analysis-audit",
+  "status": "completed",
+  "started_at": "2026-11-27T18:15:00+08:00",
+  "completed_at": "2026-11-27T18:16:00+08:00",
+  "artifacts": [
+    {"path": "final_report.md", "required": true},
+    {"path": "evidence-ledger.json", "required": true},
+    {"path": "verification-report.json", "required": true},
+    {"path": "task-graph.json", "required": true},
+    {"path": "checkpoint-chain.json", "required": true},
+    {"path": "review-queue.json", "required": true},
+    {"path": "run-manifest.json", "required": true},
+    {"path": "analysis-output.json", "required": true},
+    {"path": "execution-trace.json", "required": true}
+  ],
+  "tools": [
+    {"name": "python", "type": "local_runtime"},
+    {"name": "validate_task_contract.py", "type": "local_script"},
+    {"name": "validate_evidence_ledger.py", "type": "local_script"},
+    {"name": "build_review_queue.py", "type": "local_script"},
+    {"name": "check_run_manifest.py", "type": "local_script"}
+  ],
+  "models": [],
+  "omissions": [],
+  "failures": [
+    {
+      "node": "execute-analysis",
+      "attempt": 1,
+      "reason": "TypeError: can't convert type 'str' to numerator/denominator",
+      "resolved": true
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "config_id": "new-provider-model-default",
+  "protocol": "openai_chat",
+  "base_url": "https://provider.example/v1",
+  "api_key_env": "PROVIDER_API_KEY",
+  "model_profile": {
+    "model_id": "provider-model-id",
+    "input_modalities": ["text"],
+    "context": "待官方资料确认",
+    "pricing": {
+      "cached_input": null,
+      "uncached_input": 0,
+      "output": 0,
+      "unit": "货币单位/百万Token"
+    }
+  },
+  "evaluation": {
+    "requests": 128,
+    "max_tokens": 4000,
+    "estimated_input_tokens_per_request": 1000,
+    "max_cost": 10,
+    "cost_unit": "货币单位",
+    "public_research_status": "not_run",
+    "user_approved_over_budget": false
+  },
+  "user_history": {
+    "use": false,
+    "authorized": false,
+    "deidentified": false,
+    "sample_description": "不上传既往问题；如需个性化评测，由用户明确提供并脱敏"
+  }
+}
